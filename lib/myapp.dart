@@ -1,6 +1,6 @@
-
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
-import 'feactures/desingnresponsive/presentation/pages/dashboard_page.dart';
+import 'feactures/responsive_card/presentation/page/responsive_card_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -8,12 +8,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      locale: DevicePreview.locale(context),
+      builder: DevicePreview.appBuilder,
       debugShowCheckedModeBanner: false,
-      title: 'Diseño Responsive',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const DashboardPage(),
+      home: const ResponsiveCardPage(),
     );
   }
 }
